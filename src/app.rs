@@ -54,13 +54,19 @@ impl App {
         match self.mode {
             Mode::Normal => match key {
                 KeyCode::Char(':') => Some(Action::SetMode(Mode::Command)),
-                KeyCode::Char('q') => Some(Action::Quit),
                 _ => None,
             },
             Mode::Command => match key {
                 KeyCode::Char(c) => Some(Action::CommandPushChar(c)),
-                KeyCode::Backspace => Some(Action::CommandBackspace),
+                KeyCode::Backspace => {
+                    if self.command.is_empty() {
+                        Some(Action::SetMode(Mode::Normal))
+                    } else {
+                        Some(Action::CommandBackspace)
+                    }
+                }
                 KeyCode::Esc => Some(Action::SetMode(Mode::Normal)),
+                KeyCode::Enter => Some(Action::CommandExecute),
                 _ => None,
             },
         }
@@ -72,12 +78,22 @@ impl App {
             Action::CommandPushChar(c) => self.command.push(c),
             Action::Quit => self.should_quit = true,
             Action::CommandBackspace => {
-                if self.command.is_empty() {
-                    self.mode = Mode::Normal;
-                } else {
-                    self.command.pop();
-                }
+                self.command.pop();
             }
+            Action::CommandExecute => {
+                if let Some(action) = self.parse_command() {
+                    self.do_action(action);
+                }
+                self.mode = Mode::Normal;
+                self.command.clear();
+            }
+        }
+    }
+
+    fn parse_command(&self) -> Option<Action> {
+        match self.command.as_str() {
+            "q" => Some(Action::Quit),
+            _ => None,
         }
     }
 }
@@ -92,6 +108,7 @@ enum Mode {
 enum Action {
     SetMode(Mode),
     CommandPushChar(char),
+    CommandExecute,
     CommandBackspace,
     Quit,
 }
