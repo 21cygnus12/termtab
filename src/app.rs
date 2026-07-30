@@ -5,6 +5,8 @@ use ratatui::{
     widgets::Paragraph,
 };
 
+use crate::tab::Tab;
+
 #[derive(Default)]
 pub struct App {
     mode: Mode,
@@ -28,6 +30,9 @@ impl App {
         let sections =
             Layout::vertical([Constraint::Min(0), Constraint::Length(1)])
                 .split(frame.area());
+
+        let tab = &Tab::with_title("test title");
+        frame.render_widget(tab, sections[0]);
 
         let text = Paragraph::new(if matches!(self.mode, Mode::Command) {
             format!(":{}", self.command)
