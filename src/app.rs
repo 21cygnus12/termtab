@@ -12,6 +12,7 @@ pub struct App {
     mode: Mode,
     command: String,
     should_quit: bool,
+    tab: Tab,
 }
 
 impl App {

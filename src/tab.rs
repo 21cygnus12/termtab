@@ -34,6 +34,60 @@ struct TimeSignature {
     unit: u8,
 }
 
+impl TimeSignature {
+    const DIGITS: [[&str; 3]; 10] = [
+        // 0
+        // ┏━┓
+        // ┃ ┃
+        // ┗━┛
+        ["┏━┓", "┃ ┃", "┗━┛"],
+        // 1
+        // ━┓
+        //  ┃
+        // ━┻━
+        ["━┓ ", " ┃ ", "━┻━"],
+        // 2
+        // ━━┓
+        // ┏━┛
+        // ┗━━
+        ["━━┓", "┏━┛", "┗━━"],
+        // 3
+        // ━━┓
+        // ━━┫
+        // ━━┛
+        ["━━┓", "━━┫", "━━┛"],
+        // 4
+        // ┳ ┳
+        // ┗━┫
+        //   ┻
+        ["┳ ┳", "┗━┫", "  ┻"],
+        // 5
+        // ┏━━
+        // ┗━┓
+        // ━━┛
+        ["┏━━", "┗━┓", "━━┛"],
+        // 6
+        // ┏━┓
+        // ┣━┓
+        // ┗━┛
+        ["┏━┓", "┣━┓", "┗━┛"],
+        // 7
+        // ┏━┓
+        //   ┃
+        //   ┻
+        ["┏━┓", "  ┃", "  ┻"],
+        // 8
+        // ┏━┓
+        // ┣━┫
+        // ┗━┛
+        ["┏━┓", "┣━┫", "┗━┛"],
+        // 9
+        // ┏━┓
+        // ┗━┫
+        // ┗━┛
+        ["┏━┓", "┗━┫", "┗━┛"],
+    ];
+}
 enum MusicEvent {
     Rest {
         duration: Duration,
@@ -69,5 +123,13 @@ impl Widget for &Tab {
         Line::from(self.title.as_str())
             .centered()
             .render(sections[0], buf);
+    }
+}
+
+impl Widget for &TimeSignature {
+    fn render(self, area: Rect, buf: &mut Buffer)
+    where
+        Self: Sized,
+    {
     }
 }
