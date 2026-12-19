@@ -1,3 +1,5 @@
+#![allow(dead_code)] // a full reference table; only some are used
+
 pub const LIGHT_HORIZONTAL: char = '─';
 pub const HEAVY_HORIZONTAL: char = '━';
 pub const LIGHT_VERTICAL: char = '│';
